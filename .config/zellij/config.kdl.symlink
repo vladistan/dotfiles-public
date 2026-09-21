@@ -72,6 +72,13 @@ keybinds clear-defaults=true {
         bind "x" { CloseTab; SwitchToMode "locked"; }
         bind "tab" { ToggleTab; }
         bind "Ctrl t" { SwitchToMode "locked"; }
+        bind "1" { GoToTab 1; }
+        bind "2" { GoToTab 2; }
+        bind "3" { GoToTab 3; }
+        bind "4" { GoToTab 4; }
+        bind "5" { GoToTab 5; }
+        bind "6" { GoToTab 6; }
+        bind "7" { GoToTab 7; }
     }
     resize {
         bind "left" { Resize "Increase left"; }
