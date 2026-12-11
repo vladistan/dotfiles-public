@@ -22,12 +22,18 @@ HISTSIZE=50000
 SAVEHIST=50000
 HIST_STAMPS="mm/dd/yyyy"
 
-plugins=(path poetry poetry-env pyenv direnv docker git gitfast terraform zsh-navigation-tools z)
-
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv virtualenv-init -)"
+
+# pyenv and direnv are optional: skip what is not installed
+plugins=(path poetry poetry-env docker git gitfast terraform zsh-navigation-tools z)
+(( $+commands[pyenv] )) && plugins+=(pyenv)
+(( $+commands[direnv] )) && plugins+=(direnv)
+
+if (( $+commands[pyenv] )); then
+  eval "$(pyenv init --path)"
+  [[ -d $PYENV_ROOT/plugins/pyenv-virtualenv ]] && eval "$(pyenv virtualenv-init -)"
+fi
 
 #
 # Compilation flags

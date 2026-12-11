@@ -1,3 +1,4 @@
 # Added by `rbenv init` on Mon Aug 26 10:19:31 EDT 2024
-eval "$(rbenv init - --no-rehash zsh)"
-
+if (( $+commands[rbenv] )); then
+    eval "$(rbenv init - --no-rehash zsh)"
+fi
